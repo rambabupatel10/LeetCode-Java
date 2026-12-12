@@ -1,9 +1,16 @@
 class Solution {
     public long maxProduct(int[] nums) {
-        Arrays.sort(nums);
-        long a = 100000L * nums[nums.length - 1] * nums[nums.length - 2];
-        long b = 100000L * nums[0] * nums[1];
-        long c = -100000L * nums[0] * nums[nums.length - 1];
-        return Math.max(a, Math.max(b, c));
+        long first = 0;
+        long second = 0;
+        for (int i = 0; i < nums.length; i++) {
+            long a = Math.abs((long) nums[i]);
+            if (a > first) {
+                second = first;
+                first = a;
+            } else if (a > second) {
+                second = a;
+            }
+        }
+        return first * second * 100000L;
     }
 }
